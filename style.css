@@ -366,7 +366,13 @@ main {
   font-weight: 600;
   color: var(--amarelo-primario);
 }
-
+.author-credit {
+  font-size: 0.75rem;
+  color: var(--amarelo-primario);
+  margin-top: 4px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
 /* Informações / Sobre */
 .info-card { display: flex; flex-direction: column; gap: 20px; }
 .info-header h2 { font-size: 1.25rem; color: var(--amarelo-primario); margin-bottom: 4px; }

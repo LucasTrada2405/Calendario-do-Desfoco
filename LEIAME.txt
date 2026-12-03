@@ -1,0 +1,17 @@
+AGENDA DO DESFOCO
+
+Testar no computador (precisa de Python e internet):
+  1. Abra o terminal nesta pasta.
+  2. python -m http.server
+  3. Acesse http://localhost:8000
+Abrir o index.html com dois cliques NÃO funciona.
+
+Usar no celular:
+  1. Envie todos os arquivos para um repositório no GitHub.
+  2. Settings > Pages > Deploy from a branch > main.
+  3. Abra o endereço gerado no celular.
+     Android (Chrome): menu > Instalar app / Adicionar à tela inicial.
+     iPhone (Safari): Compartilhar > Adicionar à Tela de Início.
+
+Os eventos ficam salvos apenas no navegador de cada aparelho.
+Limpar os dados do navegador apaga os eventos.

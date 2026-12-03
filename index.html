@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbc02d">
+  <title>Calendário do Desfoco</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icone-192.png">
+  <link rel="apple-touch-icon" href="icone-192.png">
+  <link rel="stylesheet" href="https://pyscript.net/releases/2026.6.2/core.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+  <script type="module" src="https://pyscript.net/releases/2026.6.2/core.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <h1>Calendário do DESFOCO</h1>
+      <p id="hoje" class="subtitle">Carregando o Python DESFOCADÃO!!! XD XD XD...</p>
+    </div>
+    <nav class="main-tabs" aria-label="Navegação principal">
+      <button class="tab-btn active" data-target="tela-calendario">🗓️ Calendário</button>
+      <button class="tab-btn" data-target="tela-agenda">📝 Agenda</button>
+      <button class="tab-btn" data-target="tela-calculadora">🧮 Calculadora</button>
+      <button class="tab-btn" data-target="tela-info">ℹ️ Sobre</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- TELA 1: CALENDÁRIO -->
+    <section id="tela-calendario" class="view">
+      <div class="calendar-card" id="agenda" hidden>
+        <div class="calendar-nav">
+          <button id="anterior" class="icon-btn" aria-label="Mês anterior">‹</button>
+          <h2 id="titulo"></h2>
+          <button id="proximo" class="icon-btn" aria-label="Próximo mês">›</button>
+          <button id="ir-hoje" class="pill-btn">Hoje</button>
+        </div>
+        <div id="semana" class="grade semana-grade"></div>
+        <div id="dias" class="grade dias-grade"></div>
+
+        <div class="selected-day-panel">
+          <h3 id="data-cd">Selecione um dia</h3>
+          <p id="data-cg"></p>
+          <ul id="eventos" class="event-list"></ul>
+
+          <form id="formulario" class="event-form">
+            <input id="nome" placeholder="Título do evento" maxlength="80" required>
+            <div class="form-row">
+              <input id="hora" type="time" aria-label="Hora">
+              <label class="checkbox-label"><input id="anual" type="checkbox"> Repetir anualmente</label>
+            </div>
+            <textarea id="descricao" placeholder="Descrição (opcional)" rows="2"></textarea>
+            <div class="form-actions">
+              <button type="submit" id="salvar" class="primary-btn">Adicionar</button>
+              <button type="button" id="cancelar" class="secondary-btn" hidden>Cancelar</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="search-gregorian">
+          <label for="busca">Ir para data gregoriana:</label>
+          <input id="busca" type="date" class="calc-input">
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 2: AGENDA GLOBAL -->
+    <section id="tela-agenda" class="view" hidden>
+      <div class="content-card">
+        <h2>Seus Compromissos</h2>
+        <p>Acompanhe todos os eventos salvos no seu Calendário do Desfoco.</p>
+        <div id="lista-global-eventos"></div>
+      </div>
+    </section>
+
+    <!-- TELA 3: CALCULADORA -->
+    <section id="tela-calculadora" class="view" hidden>
+      <div class="content-card">
+        <h2>Calculadora e Conversor</h2>
+        <p>Ferramentas completas para conversão entre C.G. (Gregoriano) ⇄ C.D. (Desfoco) e contagem regressiva baseada na data de hoje.</p>
+        
+        <div class="calc-tools-grid">
+          <!-- Conversor C.G. para C.D. -->
+          <div class="tool-box">
+            <h3>C.G. ➔ C.D. (Gregoriano para Desfoco)</h3>
+            <input type="date" id="input-cg-conv" class="calc-input">
+            <button class="primary-btn" onclick="converterCGparaCD()">Converter para Desfoco</button>
+            <div id="res-cg-cd" class="calc-result"></div>
+          </div>
+
+          <!-- Conversor C.D. para C.G. -->
+          <div class="tool-box">
+            <h3>C.D. ➔ C.G. (Desfoco para Gregoriano)</h3>
+            <div class="form-row" style="margin-bottom: 8px;">
+              <input type="number" id="input-cd-dia" placeholder="Dia (1-28)" min="1" max="28" class="calc-input">
+              <input type="number" id="input-cd-mes" placeholder="Mês (1-13)" min="1" max="13" class="calc-input">
+            </div>
+            <div class="form-row" style="margin-bottom: 8px;">
+              <input type="number" id="input-cd-ano" placeholder="Ano" class="calc-input">
+              <select id="input-cd-ori" class="calc-input">
+                <option value="dq">dQ (Depois)</option>
+                <option value="aq">aQ (Antes)</option>
+              </select>
+            </div>
+            <button class="primary-btn" onclick="converterCDparaCG()">Converter para Gregoriano</button>
+            <div id="res-cd-cg" class="calc-result"></div>
+          </div>
+
+          <!-- Contagem Regressiva baseada em Hoje -->
+          <div class="tool-box">
+            <h3>Contagem Regressiva (Baseada em Hoje)</h3>
+            <p style="font-size: 0.8rem; color: var(--texto-secundario); margin-bottom: 8px;">Calcula quantos dias faltam a partir de hoje até a data informada no Desfoco:</p>
+            <div class="form-row" style="margin-bottom: 8px;">
+              <input type="number" id="input-reg-dia" placeholder="Dia" min="1" max="28" class="calc-input">
+              <input type="number" id="input-reg-mes" placeholder="Mês" min="1" max="13" class="calc-input">
+              <input type="number" id="input-reg-ano" placeholder="Ano" class="calc-input">
+              <select id="input-reg-ori" class="calc-input">
+                <option value="dq">dQ</option>
+                <option value="aq">aQ</option>
+              </select>
+            </div>
+            <button class="primary-btn" onclick="calcularRegressivaCompleta()">Calcular Contagem</button>
+            <div id="res-regressiva" class="calc-result"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 4: INFORMAÇÕES -->
+    <section id="tela-info" class="view" hidden>
+      <div class="content-card info-card">
+        <div class="info-header">
+          <h2>Sobre o Calendário do Desfoco</h2>
+          <p class="info-desc">O sistema temporal alternativo criado para organizar a sua rotina com exatidão.</p>
+        </div>
+
+        <div class="info-section">
+          <h3>Estrutura do Calendário</h3>
+          <div class="info-metrics-grid">
+            <div class="metric-badge">
+              <strong>364</strong>
+              <span>Dias/Ano</span>
+            </div>
+            <div class="metric-badge">
+              <strong>13</strong>
+              <span>Meses</span>
+            </div>
+            <div class="metric-badge">
+              <strong>28</strong>
+              <span>Dias/Mês</span>
+            </div>
+          </div>
+          <ul class="info-list">
+            <li><strong>Marco Zero:</strong> 4 de janeiro de 2026 = 1 de Kirkeiro de 0 dQ (Dia da Quebra do Desfocômetro).</li>
+            <li><strong>Contagem de Anos:</strong> <em>dQ</em> (depois da Quebra) e <em>aQ</em> (antes da Quebra).</li>
+          </ul>
+        </div>
+
+        <div class="info-section">
+          <h3>Meses do Desfoco</h3>
+          <div class="chips-grid">
+            <span class="chip">1. Kirkeiro</span>
+            <span class="chip">2. Pigueiro</span>
+            <span class="chip">3. Pianqueiro</span>
+            <span class="chip">4. Tradeiro</span>
+            <span class="chip">5. Desfoqueiro</span>
+            <span class="chip">6. Obmeiro</span>
+            <span class="chip">7. Metembro</span>
+            <span class="chip">8. Uvembro</span>
+            <span class="chip">9. Betembro</span>
+            <span class="chip">10. Fembeiro</span>
+            <span class="chip">11. Skibideiro</span>
+            <span class="chip">12. Aurembro</span>
+            <span class="chip">13. Sayromeiro</span>
+          </div>
+        </div>
+
+        <div class="info-section">
+          <h3>Dias da Semana</h3>
+          <div class="chips-grid">
+            <span class="chip week-chip">Piguel-feira (DOM)</span>
+            <span class="chip week-chip">Israel-feira (SEG)</span>
+            <span class="chip week-chip">Alerta-feira (TER)</span>
+            <span class="chip week-chip">Quebra-feira (QUA)</span>
+            <span class="chip week-chip">Cu-feira (QUI)</span>
+            <span class="chip week-chip">Uma-feira (SEX)</span>
+            <span class="chip week-chip">Sai-feira (SÁB)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="py" src="app.py" config="pyscript.toml"></script>
+</body>
+</html>

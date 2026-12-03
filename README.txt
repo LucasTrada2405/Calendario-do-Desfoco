@@ -1,4 +1,4 @@
-# Calendário do Desfoco
+# Calendário do Desfoco. ACESSE: https://lucastrada2405.github.io/Calendario-do-Desfoco/
 
 Um aplicativo web moderno, progressivo (PWA) e interativo inspirado no design Material You, desenvolvido para gerenciar e consultar o sistema temporal alternativo do **Calendário do Desfoco (C.D.)**.
 
